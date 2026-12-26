@@ -1,0 +1,62 @@
+:root { color-scheme: light; --ink: #3a2430; --bg: #f7a994; }
+body[data-toy=wax] { --bg: #6cc5c1; }
+body[data-toy=keys] { --bg: #f8c744; }
+body[data-toy=slime] { --bg: #b7a2f0; }
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body {
+  margin: 0; overflow: hidden; background: var(--bg); color: var(--ink);
+  font: 17px/1.4 Jua, "Malgun Gothic", sans-serif;
+  transition: background .5s; user-select: none; -webkit-user-select: none;
+}
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#stage.touching { cursor: grabbing; }
+
+header {
+  position: fixed; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding: max(18px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+h1 { margin: 0; font-size: clamp(34px, 7vw, 52px); font-weight: 400; line-height: 1.05; }
+#hint { margin: 6px 0 0; word-break: keep-all; }
+
+button {
+  font: inherit; color: var(--ink); border: 0; cursor: pointer; min-height: 44px;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.sound { display: flex; gap: 8px; pointer-events: auto; flex: none; }
+.sound button { padding: 0 14px; border-radius: 22px; background: #ffffff70; font-size: 15px; }
+.sound button[aria-pressed=true] { background: var(--ink); color: #fff; }
+
+footer {
+  position: fixed; inset: auto 0 0; display: grid; justify-items: center; gap: 12px; pointer-events: none;
+  padding: 0 12px max(14px, env(safe-area-inset-bottom));
+}
+footer button { pointer-events: auto; }
+#again { background: #c92f47; color: #fff; padding: 0 24px; min-height: 52px; border-radius: 26px; font-size: 19px; }
+#again[hidden] { display: none; }
+#options { display: flex; gap: 4px; justify-content: center; }
+#options button { background: none; padding: 4px 8px; font-size: 15px; display: grid; justify-items: center; gap: 4px; min-width: 64px; border-radius: 16px; }
+#options i { width: 32px; height: 32px; border-radius: 50%; border: 3px solid #fff; }
+#options button[aria-pressed=true] i { border-color: var(--ink); }
+#tabs {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; width: min(100%, 460px);
+  background: #fff; border-radius: 26px; padding: 6px;
+}
+#tabs button { background: none; border-radius: 20px; padding: 8px 2px 6px; display: grid; justify-items: center; gap: 3px; font-size: 16px; }
+#tabs svg { width: 42px; height: 36px; }
+#tabs button[aria-pressed=true] { background: color-mix(in srgb, var(--bg) 45%, #fff); }
+
+#fail { position: fixed; inset: 40% 24px auto; text-align: center; }
+
+/* 가로로 눕힌 휴대폰 */
+@media (max-height: 480px) {
+  footer { gap: 4px; padding-bottom: 8px; grid-template-columns: auto auto; justify-content: center; align-items: center; }
+  #again { grid-column: 1 / -1; min-height: 44px; }
+  #tabs { width: 340px; }
+  #tabs svg { width: 28px; height: 24px; }
+  #tabs button { font-size: 14px; padding: 4px 2px; }
+}
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }
